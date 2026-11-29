@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero.jsx';
-import Story from '../components/Story.jsx';
+import Zines from '../components/Zines.jsx';
 import Bottleneck from '../components/Bottleneck.jsx';
+import Lasts from '../components/Lasts.jsx';
 import Blueprint from '../components/Blueprint.jsx';
 import { FOUNDER } from '../data/content.js';
 import '../home.css';
@@ -10,8 +11,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Story />
+      <Zines />
       <Bottleneck />
+      <Lasts />
       <Blueprint />
 
       <section className="founder" id="founder">

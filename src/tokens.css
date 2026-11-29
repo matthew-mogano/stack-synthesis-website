@@ -1,3 +1,4 @@
+@font-face { font-family: "Manufacturing Consent"; src: url("/fonts/manufacturing-consent.woff2") format("woff2"); font-display: block; }
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
@@ -20,6 +21,12 @@
   --color-night: oklch(17% 0.022 222); --color-neon-ice: oklch(95% 0.025 222); --color-neon-blue: oklch(75% 0.12 230);
   --color-note: oklch(90% 0.15 98); --color-note-band: oklch(82% 0.13 92); --color-shadow: oklch(12% 0.02 222 / 0.5);
   --color-parchment: oklch(91% 0.045 85); --color-desk: oklch(80% 0.075 80); --color-dither: oklch(70% 0.09 75); --color-window: oklch(96% 0.018 85);
+  --font-black: "Old London", "Manufacturing Consent", "Old English Text MT", serif;
+  --color-newsprint: oklch(93% 0.018 90); --color-cut: oklch(95% 0.018 90);
+  --color-riso-red: oklch(63% 0.22 27); --color-riso-orange: oklch(72% 0.18 52); --color-riso-yellow: oklch(87% 0.16 92); --color-riso-pink: oklch(80% 0.12 5);
+  --color-riso-teal: oklch(58% 0.1 190); --color-riso-blue: oklch(47% 0.17 262); --color-riso-deep: oklch(27% 0.05 230);
+  --color-void: oklch(12% 0.005 20); --color-smoke: oklch(30% 0.008 20); --color-smoke-2: oklch(26% 0.008 20); --color-ash: oklch(78% 0.006 20);
+  --color-alarm: oklch(64% 0.23 27); --color-alarm-deep: oklch(45% 0.18 27); --color-black: oklch(0% 0 0); --color-white: oklch(100% 0 0);
   --radius-card: 20px; --radius-input: 10px; --radius-pill: 999px; --rule-hair: 1px;
   --tracking-display: -0.03em;
 }

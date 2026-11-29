@@ -30,7 +30,7 @@ Built with React 19, React Router 7 and Vite 8, with GSAP, three.js, simple-icon
 
 ```text
 public/brand/           Logo, nav mark, favicon
-public/art/             Story drawing and the halftone cutouts made from it
+public/art/             Story drawing, and the cutouts used in the collages (zine/)
 docs/                   The idea behind the hero background
 src/
   App.jsx               Layout and routes
@@ -38,11 +38,12 @@ src/
   index.css, home.css   Shared styles, home page styles
   data/content.js       Copy
   components/
-    Hero.jsx            Sticky note and typed motto
+    Hero.jsx            Sticky note and perpetually typed motto
     NodeField.jsx       Generative hero background
     HoloStack.jsx       3D stack controls (scene in holoScene.js, fallback in StackDiagram.jsx)
-    Story.jsx           Scroll-driven story
-    Bottleneck.jsx      Problem copy and technology carousel
+    Zines.jsx           Poster pile, assembled by a slider
+    Bottleneck.jsx      Error window that opens into six chapters
+    Lasts.jsx           Technology carousel
     Blueprint.jsx       90s pop-ups
     reactbits/          LogoLoop, third-party. See its LICENSE.md
   pages/                Home, Book, ComingSoon
@@ -81,5 +82,6 @@ Run `npm run build` and upload the contents of `dist/` to any static host.
 - [ ] Add the founder photo, name and biography
 - [ ] Confirm the draft copy: story, architect, pop-ups, limitations and demo description
 - [ ] Confirm the carousel lists only technologies you work with
+- [ ] Confirm the rights to every picture cut up in `public/art/zine/`
 - [ ] Add a privacy notice and contact details
 - [ ] Build or remove the unlinked routes and unused files
