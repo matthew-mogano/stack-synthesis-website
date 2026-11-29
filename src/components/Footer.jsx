@@ -10,7 +10,8 @@ export default function Footer() {
           <Link to="/#story">What we do</Link>
           <Link to="/#blueprint">Blueprint</Link>
           <Link to="/book?type=consultation">Consultation</Link>
-          <Link to="/book?type=demo">Solution demo</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms of Service</Link>
         </nav>
         <p className="footer__legal">© {new Date().getFullYear()} {COMPANY.name}</p>
       </div>

@@ -92,7 +92,7 @@ export default function Blueprint() {
 
         <div className="zines__side">
           <div className="zines__text" aria-live="polite">
-            <h3 key={`${zine.id}-n`}>{zine.name}</h3>
+            <h3 className={`zines__name zine--${zine.sheet}`} key={`${zine.id}-n`}>{zine.name}</h3>
             <p className="zines__line" key={`${zine.id}-t`}>{zine.short}</p>
             <p key={`${zine.id}-b`}>{zine.detail}</p>
           </div>
@@ -105,7 +105,7 @@ export default function Blueprint() {
               onTouchEnd={(e) => go(Math.round(Number(e.target.value)))} />
             <span className="zines__ticks" aria-hidden="true">{PILLARS.map((z, i) => <i key={z.id} className={i <= current ? 'is-on' : ''} />)}</span>
           </label>
-          <Link className="btn btn--dark zines__cta" to="/book?type=consultation">Start your Blueprint</Link>
+          <Link className="btn btn--dark zines__cta" to="/book?type=consultation">Book your Architect</Link>
         </div>
       </div>
     </section>

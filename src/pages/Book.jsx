@@ -38,9 +38,8 @@ function Field({ id, label, optional, error, children }) {
 }
 
 export default function Book() {
-  const [params, setParams] = useSearchParams();
-  const type = params.get('type') === 'demo' ? 'demo' : 'consultation';
-  const copy = BOOKING[type];
+  const [params] = useSearchParams();
+  const copy = BOOKING;
   const [step, setStep] = useState(1);
   const [days] = useState(() => nextWeekdays());
   const [form, setForm] = useState({
@@ -59,7 +58,6 @@ export default function Book() {
   }, [step]);
 
   const go = (n) => { moved.current = true; setStep(n); };
-  const pickType = (t) => setParams((p) => { p.set('type', t); return p; }, { replace: true, preventScrollReset: true });
   const bind = (key) => ({
     id: key,
     name: key,
@@ -115,16 +113,6 @@ export default function Book() {
         </div>
 
         <div className="book__panel sheet">
-          <fieldset className="seg">
-            <legend className="visually-hidden">What are you booking?</legend>
-            {Object.entries(BOOKING).map(([k, v]) => (
-              <span key={k}>
-                <input type="radio" name="type" id={`type-${k}`} checked={type === k} onChange={() => pickType(k)} />
-                <label htmlFor={`type-${k}`}>{v.tab}</label>
-              </span>
-            ))}
-          </fieldset>
-
           {step === 1 && (
             <form onSubmit={submitDetails} noValidate>
               <h2 ref={heading} tabIndex={-1}>Your details</h2>
@@ -137,13 +125,11 @@ export default function Book() {
                 <Field id="size" label="Organisation size" optional>
                   <select {...bind('size')}><option value="">Choose one</option>{ORG_SIZES.map((s) => <option key={s}>{s}</option>)}</select>
                 </Field>
-                {type === 'consultation' && (
-                  <div className="fields__wide">
+                <div className="fields__wide">
                     <Field id="topic" label="What holds your software back?">
                       <select {...bind('topic')}>{LIMITS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}<option value="other">Something else</option></select>
                     </Field>
-                  </div>
-                )}
+                </div>
                 <div className="fields__wide">
                   <Field id="message" label="Anything we should know?" optional><textarea rows="3" {...bind('message')} /></Field>
                 </div>
@@ -189,7 +175,7 @@ export default function Book() {
                 <div><dt>Name</dt><dd>{form.name}</dd></div>
                 <div><dt>Email</dt><dd>{form.email}</dd></div>
                 <div><dt>Organisation</dt><dd>{form.organisation}</dd></div>
-                {type === 'consultation' && <div><dt>Topic</dt><dd>{topicLabel}</dd></div>}
+                <div><dt>Topic</dt><dd>{topicLabel}</dd></div>
               </dl>
               <div className="actions">
                 <button className="btn btn--line" type="button" onClick={() => go(2)}>Change the time</button>

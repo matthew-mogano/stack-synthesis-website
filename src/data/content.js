@@ -16,9 +16,6 @@ export const PILLARS = [
   { id: 'reclaim', sheet: 'time', pieces: ['/art/zine/clock.webp', '/art/zine/bill-a.webp', '/art/zine/bill-b.webp', '/art/zine/bill-c.webp'], name: 'Reclaim', short: 'Take back your time and your data.', detail: 'You take back the hours lost to copying, the data spread across platforms, and the freedom to change how you work.' },
 ];
 
-// Words the hero types by mistake before correcting to the motto. Keep them no longer than "Solutions".
-export const TYPED_WORDS = ['Software', 'Systems', 'Problems', 'Answers', 'Machines', 'Parts', 'Ideas', 'Tools'];
-
 // The services, one pop-up each, opened in this order.
 export const SERVICES_TITLE = 'What we do';
 export const SERVICES = [
@@ -48,7 +45,7 @@ export const BOTTLENECK = {
 };
 
 export const BLUEPRINT = {
-  title: 'Start your Blueprint',
+  title: 'Return to the Blueprint',
   role: 'The Architect',
   body: [
     'Your architect is the person responsible for how your software fits together. They listen first, then work out what your systems are stopping you from doing.',
@@ -71,8 +68,12 @@ export const PROCESS = {
   closing: ['Every masterpiece started as a sketch.', 'What’s yours?'],
 };
 
-// Fill these in to replace the placeholders. Put the photo in public/ and give its path, such as '/founder.jpg'.
-export const FOUNDER = { name: '', photo: '', bio: [] };
+// The photo is in public/.
+export const FOUNDER = {
+  name: 'Matthew Mogano',
+  photo: '/art/matthew-mogano.webp',
+  bio: ['Matthew Mogano is a Systems Engineer and Solutions Architect who designs software that grows with the business, from ambitious SMEs to mid-market firms and established corporates. He brings an engineer’s precision and an artist’s creativity to every system he builds.'],
+};
 
 // id is used in /book?topic=<id> to preselect the form's topic.
 export const LIMITS = [
@@ -83,18 +84,10 @@ export const LIMITS = [
 ];
 
 export const BOOKING = {
-  consultation: {
-    tab: 'Consultation',
-    title: 'Meet your architect.',
-    lead: 'Tell us what your software can’t do, then choose a time to talk.',
-    last: ['Meet your architect', 'We talk through the limits you see and what could remove them.'],
-  },
-  demo: {
-    tab: 'Solution demo',
-    title: 'See a solution assembled.',
-    lead: 'Tell us how you work, then choose a time for a walkthrough.',
-    last: ['Watch it come together', 'We show how a solution is designed, connected and delivered.'],
-  },
+  tab: 'Consultation',
+  title: 'Meet your architect.',
+  lead: 'Tell us what your software can’t do, then choose a time to talk.',
+  last: ['Meet your architect', 'We talk through the limits you see and what could remove them.'],
 };
 
 export const ORG_SIZES = ['1–10', '11–50', '51–200', '201–1,000', '1,000+'];

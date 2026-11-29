@@ -63,14 +63,14 @@ All motion respects the reduced-motion setting.
 | --- | --- |
 | `/` | Landing page |
 | `/book?type=consultation`, `/contact` | Consultation booking |
-| `/book?type=demo` | Solution demo booking |
+| `/privacy`, `/terms` | Privacy Policy and Terms of Service, from `src/data/legal.js` |
 | `/services`, `/partners`, `/careers` | Not built yet, and not linked |
 
 Add `&topic=<id>` to a consultation link to preselect a limitation. IDs are in `LIMITS` in [`content.js`](src/data/content.js).
 
 ## Editing content
 
-Copy is in `src/data/content.js`; a few headings are in `src/pages/Home.jsx`. To fill in the founder section, set `FOUNDER` there. Colours and fonts are in `src/tokens.css`; font links are in `index.html`.
+Copy is in `src/data/content.js`; a few headings are in `src/pages/Home.jsx`. The founder section is `FOUNDER` there. Colours and fonts are in `src/tokens.css`; font links are in `index.html`.
 
 ## Deployment
 
@@ -83,9 +83,8 @@ Run `npm run build` and upload the contents of `dist/` to any static host.
 
 - [ ] Connect the booking form to an inbox or calendar (step 3 in `src/pages/Book.jsx`)
 - [ ] Replace the sample days and times with real availability
-- [ ] Add the founder photo, name and biography
-- [ ] Confirm the draft copy: story, architect, pop-ups, limitations and demo description
+- [ ] Confirm the draft copy: story, architect, pop-ups and limitations
 - [ ] Confirm the carousel lists only technologies you work with
 - [ ] Confirm the rights to every picture cut up in `public/art/zine/`
-- [ ] Add a privacy notice and contact details
+- [ ] Set `CONTACT_EMAIL` in `src/data/legal.js`
 - [ ] Build or remove the unlinked routes and unused files

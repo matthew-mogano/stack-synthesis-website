@@ -117,7 +117,7 @@ export default function NodeField({ paused }) {
     };
 
     const start = () => {
-      const dpr = Math.min(2, devicePixelRatio);
+      const dpr = Math.min(1.5, devicePixelRatio);
       W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

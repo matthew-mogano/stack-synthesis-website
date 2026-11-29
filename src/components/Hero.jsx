@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import NodeField from './NodeField.jsx';
 import HoloStack from './HoloStack.jsx';
-import { COMPANY, TYPED_WORDS } from '../data/content.js';
+import { COMPANY } from '../data/content.js';
 
 const FINAL = COMPANY.motto;
-const STEM = 'The Assembly of ';
+const STEM = FINAL.slice(0, FINAL.lastIndexOf(' ') + 1);
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const between = (a, b) => a + Math.random() * (b - a);
 
@@ -14,36 +14,21 @@ function usePerpetualTyping(ref) {
   useEffect(() => {
     const el = ref.current;
     if (still()) return undefined;
-    let timer, text = '', target = STEM + TYPED_WORDS[0], last = TYPED_WORDS[0];
-
-    const choose = () => {
-      // Every wrong word is corrected to the real one before another is tried.
-      if (target !== FINAL) return FINAL;
-      const options = TYPED_WORDS.filter((w) => w !== last);
-      last = options[Math.floor(Math.random() * options.length)];
-      return STEM + last;
-    };
-    const keep = () => {
-      let n = 0;
-      while (n < text.length && text[n] === target[n]) n++;
-      return n;
-    };
+    let timer, text = '';
     let floor = 0, erasing = false;
     const tick = () => {
       if (erasing) {
         text = text.slice(0, -1);
         if (text.length <= floor) { erasing = false; timer = setTimeout(tick, between(180, 520)); }
         else timer = setTimeout(tick, between(28, 60));
-      } else if (text !== target) {
-        text = target.slice(0, text.length + 1);
+      } else if (text !== FINAL) {
+        text = FINAL.slice(0, text.length + 1);
         timer = setTimeout(tick, Math.random() < 0.08 ? between(220, 480) : between(50, 130));
       } else {
-        const done = target === FINAL;
-        target = choose();
-        // Now and then the whole line goes, not only the word.
-        floor = done && Math.random() < 0.3 ? 0 : keep();
+        // Sometimes only the last word goes, sometimes the whole line.
+        floor = Math.random() < 0.5 ? 0 : STEM.length;
         erasing = true;
-        timer = setTimeout(tick, done ? between(1800, 3200) : between(500, 1100));
+        timer = setTimeout(tick, between(1600, 2800));
       }
       el.textContent = text;
     };
@@ -78,7 +63,6 @@ export default function Hero() {
           <p className="lead">{COMPANY.line}</p>
           <div className="actions">
             <Link className="btn" to="/book?type=consultation">Book your Architect</Link>
-            <Link className="btn btn--quiet" to="/#blueprint">Start your Blueprint</Link>
           </div>
         </div>
         <HoloStack paused={reduced} />

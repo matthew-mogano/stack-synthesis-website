@@ -42,8 +42,9 @@ void main(){ float f = pow(clamp(1. - abs(dot(normalize(vN), normalize(vV))), 0.
  gl_FragColor = vec4(c, (.014 + f*.05 + scan*.012 + sweep*.04) * min(uPower, 1.3)); }`;
 
 export function createHoloScene(canvas, { onPick, reduced }) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  let ratio = Math.min(1.5, devicePixelRatio);
+  renderer.setPixelRatio(ratio);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
   // Opaque black with bloom; the canvas is screen-blended in CSS, so black lets the page through.
@@ -116,8 +117,23 @@ export function createHoloScene(canvas, { onPick, reduced }) {
     root.rotation.set(tilt + Math.sin(time * 0.5) * 0.06, spin, Math.sin(time * 0.37) * 0.05);
     composer.render();
   };
+  // If the device cannot keep up, lower the canvas resolution a step at a time until it can.
+  let slow = 0, count = 0;
+  const adapt = (gap) => {
+    if (gap > 0.25) return;
+    slow += gap;
+    count += 1;
+    if (count < 40) return;
+    if (slow / count > 0.021 && ratio > 0.75) {
+      ratio = Math.max(0.75, ratio - 0.25);
+      renderer.setPixelRatio(ratio);
+      composer.setPixelRatio(ratio);
+    }
+    slow = count = 0;
+  };
   const frame = (now) => {
     raf = 0;
+    if (last && !paused) adapt((now - last) / 1000);
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
     last = now;
     if (!paused) {

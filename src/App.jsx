@@ -5,6 +5,8 @@ import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Book from './pages/Book.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
+import Legal from './pages/Legal.jsx';
+import { PRIVACY, TERMS } from './data/legal.js';
 
 export default function App() {
   const { pathname, hash, key } = useLocation();
@@ -24,6 +26,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/book" element={<Book />} />
           <Route path="/contact" element={<Book />} />
+          <Route path="/privacy" element={<Legal doc={PRIVACY} />} />
+          <Route path="/terms" element={<Legal doc={TERMS} />} />
           <Route path="/services" element={<ComingSoon title="Services" />} />
           <Route path="/partners" element={<ComingSoon title="Partners" />} />
           <Route path="/careers" element={<ComingSoon title="Careers" />} />
