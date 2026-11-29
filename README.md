@@ -1,0 +1,85 @@
+# Stack Synthesis website
+
+The landing page and booking flow for Stack Synthesis, "The Assembly of Solutions": a solutions architect that finds the limits in a company's software, then designs and delivers the fix. Front-end only, with no backend or environment configuration.
+
+**Status: test build.** The booking form validates and shows a review, but sends and reserves nothing.
+
+## Getting started
+
+You need Node.js 20.19+, 22.13+ or 24+, with npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints, normally <http://localhost:5173>.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server with hot reload |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Serve the production build locally (build first) |
+| `npm run lint` | Run ESLint |
+
+There is no automated test suite yet.
+
+Built with React 19, React Router 7 and Vite 8, with GSAP, three.js, simple-icons and the React Bits LogoLoop, using plain CSS. Fonts load from Google Fonts.
+
+## Project structure
+
+```text
+public/brand/           Logo, nav mark, favicon
+public/art/             Story drawing and the halftone cutouts made from it
+docs/                   The idea behind the hero background
+src/
+  App.jsx               Layout and routes
+  tokens.css, base.css  Colours, type, spacing, base rules
+  index.css, home.css   Shared styles, home page styles
+  data/content.js       Copy
+  components/
+    Hero.jsx            Sticky note and typed motto
+    NodeField.jsx       Generative hero background
+    HoloStack.jsx       3D stack controls (scene in holoScene.js, fallback in StackDiagram.jsx)
+    Story.jsx           Scroll-driven story
+    Bottleneck.jsx      Problem copy and technology carousel
+    Blueprint.jsx       90s pop-ups
+    reactbits/          LogoLoop, third-party. See its LICENSE.md
+  pages/                Home, Book, ComingSoon
+```
+
+`About.jsx`, `PeopleGrid.jsx` and the history and people data are from the previous placeholder site. They are kept but not shown. `App.css`, `src/assets/`, `public/icons.svg` and `public/favicon.svg` are unused.
+
+All motion respects the reduced-motion setting.
+
+## Pages
+
+| Path | Shows |
+| --- | --- |
+| `/` | Landing page |
+| `/book?type=consultation`, `/contact` | Consultation booking |
+| `/book?type=demo` | Solution demo booking |
+| `/about`, `/services`, `/partners`, `/careers` | Not built yet, and not linked |
+
+Add `&topic=<id>` to a consultation link to preselect a limitation. IDs are in `LIMITS` in [`content.js`](src/data/content.js).
+
+## Editing content
+
+Copy is in `src/data/content.js`; a few headings are in `src/pages/Home.jsx`. To fill in the founder section, set `FOUNDER` there. Colours and fonts are in `src/tokens.css`; font links are in `index.html`.
+
+## Deployment
+
+Run `npm run build` and upload the contents of `dist/` to any static host.
+
+- **Configure a fallback to `index.html`.** Routing happens in the browser, so without it, opening or refreshing a URL such as `/about` will usually return a 404.
+- **Serve from the domain root.** Hosting in a subfolder requires setting Vite's `base`, setting `basename` on `BrowserRouter` in `src/main.jsx`, and prefixing any photo paths.
+
+## Before launch
+
+- [ ] Connect the booking form to an inbox or calendar (step 3 in `src/pages/Book.jsx`)
+- [ ] Replace the sample days and times with real availability
+- [ ] Add the founder photo, name and biography
+- [ ] Confirm the draft copy: story, architect, pop-ups, limitations and demo description
+- [ ] Confirm the carousel lists only technologies you work with
+- [ ] Add a privacy notice and contact details
+- [ ] Build or remove the unlinked routes and unused files
