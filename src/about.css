@@ -1,0 +1,41 @@
+/* About page: a risograph poster per section. */
+.about h1, .about h2 { font-family: var(--font-heavy); font-weight: 400; letter-spacing: -0.01em; }
+.about section { position: relative; isolation: isolate; overflow: clip; }
+.about section:not(.close) { padding-block: var(--section-gap); }
+.about__text { display: grid; gap: var(--space-lg); max-width: 36rem; }
+.about__text p { font-size: var(--text-lead); line-height: 1.5; }
+.about h2 { font-size: clamp(2rem, 4.2vw, 4rem); }
+.about__head { display: grid; align-items: center; min-height: calc(100svh - 80px); background: var(--color-newsprint); color: var(--color-slate-deep); }
+.about__head h1 { font: 400 clamp(5rem, 15vw, 14rem)/0.85 var(--font-black); margin-bottom: var(--space-xl); }
+.about__head p { max-width: 30ch; font-size: clamp(1.25rem, 1.9vw, 1.75rem); line-height: 1.35; }
+.about__city { position: absolute; z-index: -1; right: 4%; bottom: 0; width: auto; height: 94%; max-width: none; }
+.about__belief { background: var(--color-light-2); color: var(--color-riso-blue); min-height: 820px; }
+.about__belief .about__text { margin-top: var(--space-2xl); max-width: 40rem; }
+.about__belief p { color: var(--color-slate-deep); }
+.about__crane { position: absolute; right: 0; top: 0; z-index: -2; width: 50%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 0; }
+.about__scaffold { position: absolute; right: 12%; bottom: 0; z-index: -1; width: 24%; }
+.about__name { background: var(--color-navy); color: var(--color-cut); }
+.about__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: center; }
+.about__desk { position: relative; justify-self: center; width: min(100%, 460px); }
+.about__desk img { width: 100%; rotate: -3deg; }
+.about__desk svg { position: absolute; right: -16%; top: -24%; width: 46%; fill: var(--color-pop-yellow); z-index: -1; }
+.about__how { background: var(--color-pop-yellow); color: var(--color-slate-deep); }
+.about__how dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-2xl); margin: var(--space-2xl) 0 0; }
+.about__how div div { padding-top: var(--space-md); border-top: 4px solid var(--color-slate-deep); }
+.about__how dt { font: 700 var(--text-2xl)/1.15 var(--font-display); letter-spacing: -0.02em; }
+.about__how dd { margin: var(--space-xs) 0 0; max-width: 44ch; font-size: var(--text-lg); }
+.about__services { background: var(--color-riso-pink); color: var(--color-slate-deep); --color-focus: var(--color-slate-deep); }
+.about__services ul { list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
+.about__services a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xs) var(--space-lg); padding: var(--space-lg) var(--space-md); border-top: 3px solid var(--color-slate-deep); text-decoration: none; font-size: var(--text-lg); }
+.about__services b { font-size: var(--text-xl); }
+.about__services a:hover { background: var(--color-slate-deep); color: var(--color-light); }
+@media (max-width: 60rem) {
+  .about__head { align-items: start; min-height: 0; padding-bottom: 440px !important; }
+  .about__city { height: 400px; right: 50%; translate: 50% 0; }
+  .about__belief { padding-bottom: 480px !important; }
+  .about__belief .about__text { margin-top: 0; }
+  .about__crane { width: 70%; height: 460px; top: auto; bottom: 0; }
+  .about__scaffold { width: 210px; right: auto; left: 4%; }
+  .about__pair, .about__how dl, .about__services a { grid-template-columns: minmax(0, 1fr); }
+  .about__desk { width: 72%; }
+}

@@ -13,8 +13,8 @@ export default function Home() {
       <Hero />
       <Zines />
       <Bottleneck />
-      <Lasts />
       <Blueprint />
+      <Lasts />
 
       <section className="founder" id="founder">
         <div className="container founder__grid">

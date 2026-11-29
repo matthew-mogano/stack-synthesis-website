@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ZINES } from '../data/content.js';
+import { SERVICES_TITLE, ZINES } from '../data/content.js';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -62,6 +62,7 @@ export default function Zines() {
 
   return (
     <section className="zines" id="story" ref={root}>
+      <div className="zines__title"><h2 className="container">{SERVICES_TITLE}</h2></div>
       <div className="container zines__grid">
         <div className="pile" aria-hidden="true"
           onPointerDown={(e) => { swipe.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
@@ -76,7 +77,7 @@ export default function Zines() {
               <div className="zine__sheet">
                 <span className="zine__word">{z.word}</span>
                 {z.pieces.map((src, i) => <img key={i} className={`zine__piece zine__piece--${i}`} src={src} alt="" draggable={false} />)}
-                <span className="zine__issue">Stack Synthesis, sheet {ZINES.indexOf(z) + 1}</span>
+                <span className="zine__issue">{z.numeral}. {z.name}</span>
               </div>
             </div>
           ))}
@@ -84,13 +85,15 @@ export default function Zines() {
 
         <div className="zines__side">
           <div className="zines__text" aria-live="polite">
-            <h2 key={`${zine.id}-t`}>{zine.title}</h2>
+            <h3 key={`${zine.id}-n`}>{zine.numeral}. {zine.name}</h3>
+            <p className="zines__line" key={`${zine.id}-t`}>{zine.title}</p>
             <p key={`${zine.id}-b`}>{zine.body}</p>
+            <p className="zines__when" key={`${zine.id}-w`}><b>Ideal when:</b> {zine.when}</p>
           </div>
           <label className="zines__slider">
             <span>Slide to stack the sheets</span>
             <input ref={range} type="range" min="0" max={LAST} step="0.01" defaultValue="0" onKeyDown={keys}
-              aria-valuetext={`Sheet ${current + 1} of ${ZINES.length}: ${zine.title}`}
+              aria-valuetext={`Sheet ${current + 1} of ${ZINES.length}: ${zine.name}`}
               onInput={(e) => seek(Number(e.target.value), 0.35)}
               onPointerUp={(e) => go(Math.round(Number(e.target.value)))}
               onTouchEnd={(e) => go(Math.round(Number(e.target.value)))} />

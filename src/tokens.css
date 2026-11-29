@@ -17,7 +17,7 @@
   --color-light: oklch(96.5% 0.008 222); --color-light-2: oklch(91.5% 0.013 222); --color-slate: oklch(36.4% 0.028 222); --color-slate-deep: oklch(24% 0.025 222);
   --color-light-muted: oklch(47% 0.026 222); --color-light-rule: oklch(82% 0.018 222); --color-light-error: oklch(48% 0.18 27);
   --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --font-formal: "Cormorant", Georgia, serif; --font-hand: "Rock Salt", cursive; --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  --font-formal: "Cormorant", Georgia, serif; --font-hand: "Rock Salt", cursive; --font-heavy: "Milker", "Bowlby One", Impact, sans-serif; --font-console: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --color-night: oklch(17% 0.022 222); --color-neon-ice: oklch(95% 0.025 222); --color-neon-blue: oklch(75% 0.12 230);
   --color-note: oklch(90% 0.15 98); --color-note-band: oklch(82% 0.13 92); --color-shadow: oklch(12% 0.02 222 / 0.5);
   --color-parchment: oklch(91% 0.045 85); --color-desk: oklch(80% 0.075 80); --color-dither: oklch(70% 0.09 75); --color-window: oklch(96% 0.018 85);
@@ -25,7 +25,7 @@
   --color-newsprint: oklch(93% 0.018 90); --color-cut: oklch(95% 0.018 90);
   --color-riso-red: oklch(63% 0.22 27); --color-riso-orange: oklch(72% 0.18 52); --color-riso-yellow: oklch(87% 0.16 92); --color-riso-pink: oklch(80% 0.12 5);
   --color-riso-teal: oklch(58% 0.1 190); --color-riso-blue: oklch(47% 0.17 262); --color-riso-deep: oklch(27% 0.05 230);
-  --color-void: oklch(12% 0.005 20); --color-smoke: oklch(30% 0.008 20); --color-smoke-2: oklch(26% 0.008 20); --color-ash: oklch(78% 0.006 20);
+  --color-void: oklch(12% 0.005 20); --color-smoke: oklch(30% 0.008 20); --color-smoke-2: oklch(26% 0.008 20); --color-dim: oklch(60% 0.006 20); --color-pop-pink: oklch(62% 0.25 5); --color-pop-yellow: oklch(86% 0.17 88); --color-navy: oklch(35% 0.06 252); --color-ash: oklch(78% 0.006 20);
   --color-alarm: oklch(64% 0.23 27); --color-alarm-deep: oklch(45% 0.18 27); --color-black: oklch(0% 0 0); --color-white: oklch(100% 0 0);
   --radius-card: 20px; --radius-input: 10px; --radius-pill: 999px; --rule-hair: 1px;
   --tracking-display: -0.03em;

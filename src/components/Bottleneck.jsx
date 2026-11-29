@@ -1,11 +1,13 @@
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BOTTLENECK } from '../data/content.js';
+import { LOGS } from '../data/log.js';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+const LEVEL = { i: 'INFO ', w: 'WARN ', e: 'ERROR' };
 const GHOSTS = Array.from({ length: 9 }, (_, i) => i);
 
 function Glyph() {
@@ -22,27 +24,30 @@ export default function Bottleneck() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // One small error freezes, trails copies of itself, then swallows the screen.
-      const win = root.current.querySelector('.crash__window');
-      const stage = root.current.querySelector('.crash__stage');
-      // Offsets from the stage's edges. Separate variables, because browsers collapse equal inset() values.
-      const gap = (f) => () => `${f(stage.getBoundingClientRect(), win.getBoundingClientRect())}px`;
+      // One small error freezes and trails copies of itself. After the last copy the screen cuts to black: no fade.
       const ghosts = gsap.utils.toArray('.crash__ghost').reverse();
-      const tl = gsap.timeline({ scrollTrigger: { trigger: '.crash', start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
-      ghosts.forEach((el, i) => tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, ease: 'none', immediateRender: true }, 0.08 + i * 0.04));
-      tl.fromTo('.crash__void', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1, ease: 'none' }, 0.5)
-        .fromTo('.crash__void',
-          { '--t': gap((s, w) => w.top - s.top), '--r': gap((s, w) => s.right - w.right), '--b': gap((s, w) => s.bottom - w.bottom), '--l': gap((s, w) => w.left - s.left) },
-          { '--t': '0px', '--r': '0px', '--b': '0px', '--l': '0px', duration: 0.45, ease: 'power2.in' }, 0.55)
-        .from('.crash__inside', { autoAlpha: 0, scale: 0.85, duration: 0.18, ease: 'none' }, 0.86)
-        .to({}, { duration: 0.12 });
-
-      gsap.from('.chapters__fill', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.chapters__list', start: 'top 60%', end: 'bottom 60%', scrub: 0.3 } });
-      gsap.utils.toArray('.chapter').forEach((el) => {
-        ScrollTrigger.create({ trigger: el, start: 'top 68%', end: 'max', toggleClass: 'is-lit' });
+      const copies = 0.55;
+      ScrollTrigger.create({
+        trigger: '.crash', start: 'top top', end: 'bottom bottom',
+        onUpdate: ({ progress }) => {
+          ghosts.forEach((el, i) => { el.style.visibility = progress > 0.06 + (i / ghosts.length) * copies ? 'visible' : 'hidden'; });
+          root.current.classList.toggle('is-crashed', progress > 0.06 + copies + 0.04);
+        },
+        onRefresh: (self) => self.vars.onUpdate(self),
       });
+      // Console lines print one by one as they are scrolled through.
+      const lines = gsap.utils.toArray('.log li, .event');
+      const print = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-printed'); print.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -12% 0px' });
+      lines.forEach((el) => print.observe(el));
       root.current.classList.add('is-live');
-      return () => root.current?.classList.remove('is-live');
+      const section = root.current;
+      return () => {
+        print.disconnect();
+        section.classList.remove('is-live', 'is-crashed');
+        ghosts.forEach((el) => { el.style.visibility = ''; });
+      };
     });
   }, { scope: root });
 
@@ -60,31 +65,37 @@ export default function Bottleneck() {
               <h2>{BOTTLENECK.title}</h2>
             </div>
           </div>
-          <div className="crash__void" aria-hidden="true"><p className="crash__inside">{BOTTLENECK.sub}</p></div>
+          <div className="crash__void"><p className="crash__inside">{BOTTLENECK.crash}<i className="block" aria-hidden="true" /></p></div>
         </div>
       </div>
 
       <div className="chapters">
         <div className="container chapters__grid">
           <div className="chapters__head">
-            <h3>{BOTTLENECK.sub}</h3>
+            <h3>{BOTTLENECK.sub}<i className="block" aria-hidden="true" /></h3>
             <p>{BOTTLENECK.closing}</p>
           </div>
-          <div className="chapters__list">
-            <span className="chapters__line" aria-hidden="true"><span className="chapters__fill" /></span>
-            <ol>
-            {BOTTLENECK.chapters.map((c) => (
-              <li key={c.numeral} className="chapter">
-                <span className="chapter__numeral" aria-hidden="true">{c.numeral}</span>
-                <div>
-                  <h4>Chapter {c.numeral}: {c.name}</h4>
-                  <p className="chapter__quote">“{c.quote}”</p>
+          <div className="console">
+            {BOTTLENECK.chapters.map((c, n) => (
+              <Fragment key={c.event}>
+                <ul className="log" aria-hidden="true">
+                  {LOGS[n].map((line, i) => (
+                    <li key={i} className={`log--${line[0]}`}>
+                      <span>{String(1 + i + LOGS.slice(0, n).flat().length).padStart(4, '0')}</span>
+                      <b>{LEVEL[line[0]]}</b>
+                      <code>{line.slice(2)}</code>
+                    </li>
+                  ))}
+                </ul>
+                <article className="event">
+                  <h4>Event {c.event}: {c.name}</h4>
+                  <p className="event__quote">“{c.quote}”</p>
                   <p>{c.text}</p>
-                  <p className="chapter__fault"><b>{c.label}:</b> {c.fault}</p>
-                </div>
-              </li>
+                  <p className="event__fault"><b>{c.label}:</b> {c.fault}</p>
+                </article>
+              </Fragment>
             ))}
-            </ol>
+            <p className="console__end" aria-hidden="true">&gt; <i className="block" /></p>
           </div>
         </div>
       </div>

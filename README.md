@@ -41,15 +41,15 @@ src/
     Hero.jsx            Sticky note and perpetually typed motto
     NodeField.jsx       Generative hero background
     HoloStack.jsx       3D stack controls (scene in holoScene.js, fallback in StackDiagram.jsx)
-    Zines.jsx           Poster pile, assembled by a slider
-    Bottleneck.jsx      Error window that opens into six chapters
+    Zines.jsx           What we do: a poster per service, assembled by a slider
+    Bottleneck.jsx      Error windows, crash screen, then a console with six events (its lines are in data/log.js)
     Lasts.jsx           Technology carousel
-    Blueprint.jsx       90s pop-ups
+    Blueprint.jsx       Pile of pop-ups, with a new background each time one closes
     reactbits/          LogoLoop, third-party. See its LICENSE.md
-  pages/                Home, Book, ComingSoon
+  pages/                Home, About, Book, ComingSoon
 ```
 
-`About.jsx`, `PeopleGrid.jsx` and the history and people data are from the previous placeholder site. They are kept but not shown. `App.css`, `src/assets/`, `public/icons.svg` and `public/favicon.svg` are unused.
+`PeopleGrid.jsx` and the history and people data are from the previous placeholder site. They are kept but not shown. `App.css`, `src/assets/`, `public/icons.svg` and `public/favicon.svg` are unused.
 
 All motion respects the reduced-motion setting.
 
@@ -60,7 +60,8 @@ All motion respects the reduced-motion setting.
 | `/` | Landing page |
 | `/book?type=consultation`, `/contact` | Consultation booking |
 | `/book?type=demo` | Solution demo booking |
-| `/about`, `/services`, `/partners`, `/careers` | Not built yet, and not linked |
+| `/about` | About us |
+| `/services`, `/partners`, `/careers` | Not built yet, and not linked |
 
 Add `&topic=<id>` to a consultation link to preselect a limitation. IDs are in `LIMITS` in [`content.js`](src/data/content.js).
 
