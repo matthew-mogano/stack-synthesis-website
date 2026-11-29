@@ -30,6 +30,7 @@ Built with React 19, React Router 7 and Vite 8, with GSAP, three.js, simple-icon
 
 ```text
 public/brand/           Logo, nav mark, favicon
+public/os/              Vintage desktop: wallpaper, Notepad window, icons (see LICENSES.txt)
 public/art/             Story drawing, and the cutouts used in the collages (zine/)
 docs/                   The idea behind the hero background
 src/
@@ -41,11 +42,11 @@ src/
     Hero.jsx            Sticky note and perpetually typed motto
     NodeField.jsx       Generative hero background
     HoloStack.jsx       3D stack controls (scene in holoScene.js, fallback in StackDiagram.jsx)
-    Zines.jsx           What we do: a poster per service, assembled by a slider
+    Services.jsx        What we do: five stacked pop-ups, new background each time one closes
     Bottleneck.jsx      Error windows, crash screen, then a console with six events (its lines are in data/log.js)
     ProcessSketch.jsx   Pencil drawings for the unrouted About page
     Lasts.jsx           Technology carousel
-    Blueprint.jsx       Pile of pop-ups, with a new background each time one closes
+    Blueprint.jsx       Redesign, Rebuild, Reclaim: poster pile assembled by a slider
     reactbits/          LogoLoop, third-party. See its LICENSE.md
   pages/                Home, Book, ComingSoon (About is kept but not routed)
 ```

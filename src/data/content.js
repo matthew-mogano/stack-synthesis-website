@@ -9,29 +9,31 @@ export const COMPANY = {
     'To help companies understand the limits of their software and deliver the solutions that remove them.',
 };
 
-// The three layers of the hero stack, and the pop-ups in the Blueprint section.
+// The three layers of the hero stack, and the three posters in the Blueprint section. sheet picks a poster layout in home.css.
 export const PILLARS = [
-  { id: 'redesign', name: 'Redesign', short: 'Draw the system you should have.', detail: 'Your architect follows the work as it really happens, finds where the software gets in the way, and draws the system you should have had.' },
-  { id: 'rebuild', name: 'Rebuild', short: 'Build it, and connect what you keep.', detail: 'We build from that drawing. New software where you need it, and proper connections to the tools worth keeping.' },
-  { id: 'reclaim', name: 'Reclaim', short: 'Take back your time and your data.', detail: 'You take back the hours lost to copying, the data spread across platforms, and the freedom to change how you work.' },
+  { id: 'redesign', sheet: 'draw', pieces: ['/art/blueprint.webp', '/art/cut-wheel.webp', '/art/cut-turbine.webp', '/art/cut-gear.webp'], name: 'Redesign', short: 'Draw the system you should have.', detail: 'Your architect follows the work as it really happens, finds where the software gets in the way, and draws the system you should have had.' },
+  { id: 'rebuild', sheet: 'build', pieces: ['/art/zine/clock.webp', '/art/zine/monitor.webp', '/art/zine/tv-mid.webp', '/art/zine/tv-top.webp', '/art/cut-wheel.webp', '/art/cut-turbine.webp'], name: 'Rebuild', short: 'Build it, and connect what you keep.', detail: 'We build from that drawing. New software where you need it, and proper connections to the tools worth keeping.' },
+  { id: 'reclaim', sheet: 'time', pieces: ['/art/zine/clock.webp', '/art/zine/bill-a.webp', '/art/zine/bill-b.webp', '/art/zine/bill-c.webp'], name: 'Reclaim', short: 'Take back your time and your data.', detail: 'You take back the hours lost to copying, the data spread across platforms, and the freedom to change how you work.' },
 ];
 
 // Words the hero types by mistake before correcting to the motto. Keep them no longer than "Solutions".
 export const TYPED_WORDS = ['Software', 'Systems', 'Problems', 'Answers', 'Machines', 'Parts', 'Ideas', 'Tools'];
 
-// The services, one poster each. id picks the poster's colours and layout in home.css.
+// The services, one pop-up each, opened in this order.
 export const SERVICES_TITLE = 'What we do';
-export const ZINES = [
-  { id: 'draw', numeral: 'I', word: 'Plan', name: 'Solution Architecture', title: 'The master plan.', body: 'This is where everything begins: understanding the problem and designing the full solution around it. We work out what needs to be built, how the pieces fit together, and how the system will grow with you, all before development starts.', when: 'You have a problem or an idea and need a clear, reliable plan to bring it to life.', pieces: ['/art/blueprint.webp', '/art/cut-wheel.webp', '/art/cut-turbine.webp', '/art/cut-gear.webp'] },
-  { id: 'open', numeral: 'II', word: 'Parts', name: 'System Design', title: 'How every part works together.', body: 'We design the internal structure of your systems: how data moves, how components connect, and how everything stays fast, secure and stable as you scale. Good system design is the difference between software that lasts and software that breaks.', when: 'You’re building something new or your current system is struggling under growth.', pieces: ['/art/zine/keyboard.webp', '/art/zine/monitor.webp', '/art/cut-gear.webp', '/art/cut-wheel.webp'] },
-  { id: 'watch', numeral: 'III', word: 'Data', name: 'Data Analysis', title: 'Turning information into insight.', body: 'Your business already has the answers. They’re buried in spreadsheets, databases and disconnected tools. We gather, clean and analyse your data so you can see what’s really happening and make decisions with confidence.', when: 'You have plenty of data but no clear picture, or reports you can’t fully trust.', pieces: ['/art/zine/tv-left.webp', '/art/zine/tv-right.webp', '/art/zine/tv-mid.webp', '/art/zine/tv-top.webp'] },
-  { id: 'build', numeral: 'IV', word: 'Tools', name: 'Technology Advisory', title: 'The right tools, for the right reasons.', body: 'With countless platforms competing for your budget, choosing well matters. We give honest, independent advice on what to adopt, what to keep and what to drop, based on your goals rather than a sales target.', when: 'You’re facing a big technology decision, or paying for tools that aren’t earning their keep.', pieces: ['/art/zine/clock.webp', '/art/zine/monitor.webp', '/art/zine/tv-mid.webp', '/art/zine/tv-top.webp', '/art/cut-wheel.webp', '/art/cut-turbine.webp'] },
-  { id: 'time', numeral: 'V', word: 'Auto', name: 'Process Automation', title: 'Let the machines do the repetitive work.', body: 'We find the manual, repetitive tasks slowing your team down, such as data entry, approvals, reports and follow-ups, and automate them. Your people get their time back for work that actually needs a human.', when: 'Your team spends hours on tasks that feel like they should run themselves.', pieces: ['/art/zine/clock.webp', '/art/zine/bill-a.webp', '/art/zine/bill-b.webp', '/art/zine/bill-c.webp'] },
+export const SERVICES = [
+  { id: 'architecture', numeral: 'I', name: 'Solution Architecture', title: 'The master plan.', body: 'This is where everything begins: understanding the problem and designing the full solution around it. We work out what needs to be built, how the pieces fit together, and how the system will grow with you, all before development starts.', when: 'You have a problem or an idea and need a clear, reliable plan to bring it to life.' },
+  { id: 'design', numeral: 'II', name: 'System Design', title: 'How every part works together.', body: 'We design the internal structure of your systems: how data moves, how components connect, and how everything stays fast, secure and stable as you scale. Good system design is the difference between software that lasts and software that breaks.', when: 'You’re building something new or your current system is struggling under growth.' },
+  { id: 'analysis', numeral: 'III', name: 'Data Analysis', title: 'Turning information into insight.', body: 'Your business already has the answers. They’re buried in spreadsheets, databases and disconnected tools. We gather, clean and analyse your data so you can see what’s really happening and make decisions with confidence.', when: 'You have plenty of data but no clear picture, or reports you can’t fully trust.' },
+  { id: 'advisory', numeral: 'IV', name: 'Technology Advisory', title: 'The right tools, for the right reasons.', body: 'With countless platforms competing for your budget, choosing well matters. We give honest, independent advice on what to adopt, what to keep and what to drop, based on your goals rather than a sales target.', when: 'You’re facing a big technology decision, or paying for tools that aren’t earning their keep.' },
+  { id: 'automation', numeral: 'V', name: 'Process Automation', title: 'Let the machines do the repetitive work.', body: 'We find the manual, repetitive tasks slowing your team down, such as data entry, approvals, reports and follow-ups, and automate them. Your people get their time back for work that actually needs a human.', when: 'Your team spends hours on tasks that feel like they should run themselves.' },
 ];
+export const SERVICES_DONE = 'That is everything we do.';
 
 export const BOTTLENECK = {
   crash: 'SYSTEM_HAS_CRASHED',
   sub: 'Troubleshooting problem',
+  hook: 'You bought the software to make work easier. And for a while, it did.',
   title: 'Somewhere along the way, your tools started running you.',
   closing: 'It isn’t that your team isn’t capable. Your systems were never designed to work together, or to grow with you.',
   chapters: [
@@ -47,14 +49,12 @@ export const BOTTLENECK = {
 
 export const BLUEPRINT = {
   title: 'Start your Blueprint',
-  file: 'Architect.txt',
   role: 'The Architect',
   body: [
     'Your architect is the person responsible for how your software fits together. They listen first, then work out what your systems are stopping you from doing.',
     'From there they plan the solution, lead the build, and stay accountable until it works.',
     'Their work comes in three parts.',
   ],
-  doneTitle: 'That is the whole blueprint.',
 };
 
 // The About page.

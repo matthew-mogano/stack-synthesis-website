@@ -1,137 +1,111 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BLUEPRINT, PILLARS } from '../data/content.js';
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-function Popup({ title, className, style, order = 0, onFront, onClose, closeLabel, closeRef, children }) {
-  const win = useRef(null);
-  const grab = useRef(null);
-
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Steps, not a curve: windows of that era snapped open.
-      gsap.from(win.current, { scale: 0.3, opacity: 0, duration: 0.28, delay: order * 0.12, ease: 'steps(5)' });
-    });
-  });
-
-  const down = (e) => {
-    if (e.target.closest('button')) return;
-    const box = win.current.getBoundingClientRect();
-    const desk = win.current.closest('.desk').getBoundingClientRect();
-    const x = Number(gsap.getProperty(win.current, 'x')), y = Number(gsap.getProperty(win.current, 'y'));
-    grab.current = {
-      px: e.clientX, py: e.clientY, x, y,
-      minX: x - (box.left - desk.left), maxX: x + (desk.right - box.right),
-      minY: y - (box.top - desk.top), maxY: y + Math.max(0, desk.bottom - box.bottom),
-    };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const move = (e) => {
-    const g = grab.current;
-    if (!g) return;
-    gsap.set(win.current, {
-      x: gsap.utils.clamp(g.minX, Math.max(g.minX, g.maxX), g.x + e.clientX - g.px),
-      y: gsap.utils.clamp(g.minY, Math.max(g.minY, g.maxY), g.y + e.clientY - g.py),
-    });
-  };
-  const drop = () => { grab.current = null; };
-
-  return (
-    <div className={`popup ${className}`} style={style} onPointerDown={onFront} ref={win} role="group" aria-label={title}>
-      <div className="popup__bar" onPointerDown={down} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>
-        {onClose && (
-          <button type="button" ref={closeRef} className="popup__x" onClick={onClose} aria-label={closeLabel}>
-            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9" /></svg>
-          </button>
-        )}
-        <span>{title}</span>
-      </div>
-      <div className="popup__body">{children}</div>
-    </div>
-  );
-}
-
-// Pictures come between the words, the way real pop-up ads pile up. Listed from the bottom of the pile to the top.
-const PILE = [
-  { id: 'pic-city', pic: '/art/zine/city.svg' },
-  { id: 'reclaim' },
-  { id: 'pic-desktop', pic: '/art/zine/desktop.webp' },
-  { id: 'rebuild' },
-  { id: 'pic-crane', pic: '/art/zine/crane.webp' },
-  { id: 'redesign' },
-];
-const ALL = PILE.map((w) => w.id);
-
-// One collage for every window still open. Each piece: [file, position]. They sit at the edges and never fill the desk.
-const z = (n) => `/art/zine/${n}.webp`;
-const SCENES = [
-  { tint: 'sand', pieces: [[z('crane'), { right: '-2%', top: '-4%', width: '30%' }], [z('desktop'), { left: '3%', bottom: '-3%', width: '17%', rotate: '-8deg' }]] },
-  { tint: 'pink', pieces: [[z('scaffold'), { left: '-2%', bottom: '-12%', width: '30%' }], [z('tv-top'), { right: '2%', top: '3%', width: '20%', rotate: '9deg' }]] },
-  { tint: 'yellow', pieces: [['/art/zine/city.svg', { right: '-5%', bottom: '-4%', width: '38%' }], [z('bill-a'), { right: '8%', top: '3%', width: '13%', rotate: '-14deg' }]] },
-  { tint: 'teal', pieces: [[z('clock'), { left: '-8%', bottom: '-14%', width: '46%', rotate: '6deg' }], [z('bill-c'), { right: '3%', top: '4%', width: '17%', rotate: '12deg' }]] },
-  { tint: 'newsprint', pieces: [[z('crane'), { left: '-3%', bottom: '-30%', width: '34%', rotate: '-4deg' }], [z('monitor'), { right: '-2%', bottom: '-3%', width: '28%', rotate: '-6deg' }]] },
-  { tint: 'orange', pieces: [['/art/cut-turbine.webp', { right: '-3%', top: '2%', width: '24%', rotate: '10deg' }], [z('keyboard'), { left: '-4%', bottom: '-4%', width: '36%', rotate: '7deg' }]] },
-  { tint: 'sand', pieces: [['/art/zine/city.svg', { left: '-4%', bottom: '-3%', width: '36%' }], [z('scaffold'), { right: '-2%', bottom: '-14%', width: '26%' }], [z('tv-mid'), { right: '4%', top: '2%', width: '14%', rotate: '8deg' }]] },
-];
+const LAST = PILLARS.length - 1;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Where each poster comes to rest in the pile: never square to the one below.
+const REST = [{ rotation: -6, x: -3, y: 2 }, { rotation: 5, x: 4, y: -1 }, { rotation: -3, x: -2, y: -3 }, { rotation: 8, x: 3, y: 2 }, { rotation: -1.5, x: 0, y: -1 }];
 
 export default function Blueprint() {
-  const [open, setOpen] = useState(ALL);
-  const focus = useRef(null);
-  const moved = useRef(false);
+  const root = useRef(null);
+  const timeline = useRef(null);
+  const range = useRef(null);
+  const swipe = useRef(null);
+  const [current, setCurrent] = useState(0);
 
-  useEffect(() => {
-    if (moved.current) { moved.current = false; focus.current?.focus({ preventScroll: true }); }
-  }, [open]);
-  const close = (id) => { moved.current = true; setOpen((o) => o.filter((w) => w !== id)); };
-  const front = (id) => setOpen((o) => (o.at(-1) === id ? o : [...o.filter((w) => w !== id), id]));
-  const scene = SCENES[ALL.length - open.length];
-  const top = open.at(-1);
+  // Poster i is fully assembled at i + 1 on the timeline, so dragging the slider scrubs the collage itself.
+  useGSAP(() => {
+    const tl = gsap.timeline({ paused: true });
+    gsap.utils.toArray('.zine').forEach((poster, i) => {
+      const { x, y, rotation } = REST[i % REST.length];
+      const side = i % 2 ? -1 : 1;
+      tl.fromTo(poster,
+        { xPercent: side * 130, yPercent: -14, rotation: rotation + side * 34, autoAlpha: 0 },
+        { xPercent: x, yPercent: y, rotation, autoAlpha: 1, duration: 0.45, ease: 'power3.out' }, i + 0.15);
+      tl.from(poster.querySelectorAll('.zine__piece'), {
+        xPercent: (n) => [-190, 210, -60, 160, -150, 90][n % 6],
+        yPercent: (n) => [-150, -90, 210, 170, 60, -220][n % 6],
+        rotation: (n) => (n % 2 ? 70 : -80),
+        autoAlpha: 0, duration: 0.34, stagger: 0.04, ease: 'back.out(1.3)',
+      }, i + 0.42);
+    });
+    tl.duration(PILLARS.length);
+    timeline.current = tl;
+    if (calm()) { tl.progress(1 / PILLARS.length); return; }
+    ScrollTrigger.create({
+      trigger: root.current, start: 'top 55%', once: true,
+      onEnter: () => { if (tl.time() === 0) gsap.to(tl, { time: 1, duration: 1.4, ease: 'none' }); },
+    });
+  }, { scope: root });
+
+  const seek = (value, duration) => {
+    gsap.to(timeline.current, { time: value + 1, duration: calm() ? 0 : duration, ease: 'power2.out', overwrite: true });
+    setCurrent(Math.round(value));
+  };
+  const go = (index) => {
+    const i = gsap.utils.clamp(0, LAST, index);
+    range.current.value = i;
+    seek(i, 1);
+  };
+  const keys = (e) => {
+    const move = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!move) return;
+    e.preventDefault();
+    go(current + move);
+  };
+  const zine = PILLARS[current];
 
   return (
-    <section className={`blueprint blueprint--${scene.tint}`} id="blueprint">
-      <div className="blueprint__scene" aria-hidden="true">
-        {scene.pieces.map(([src, style]) => <img key={src} src={src} alt="" style={style} />)}
-      </div>
-      <div className="container">
+    <section className="zines" id="blueprint" ref={root}>
+      <div className="container zines__head">
         <h2>{BLUEPRINT.title}</h2>
-        <div className="desk">
-          <div className="popup desk__architect">
-            <div className="popup__bar"><span>{BLUEPRINT.file}</span></div>
-            <div className="popup__body">
-              <h3>{BLUEPRINT.role}</h3>
-              {BLUEPRINT.body.map((p) => <p key={p}>{p}</p>)}
+        <div>
+          <h3>{BLUEPRINT.role}</h3>
+          {BLUEPRINT.body.map((p) => <p key={p}>{p}</p>)}
+        </div>
+      </div>
+      <div className="container zines__grid">
+        <div className="pile" aria-hidden="true"
+          onPointerDown={(e) => { swipe.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
+          onPointerUp={(e) => {
+            const d = e.clientX - (swipe.current ?? e.clientX);
+            swipe.current = null;
+            if (Math.abs(d) > 40) go(current + (d < 0 ? 1 : -1));
+          }}
+          onPointerCancel={() => { swipe.current = null; }}>
+          {PILLARS.map((z) => (
+            <div key={z.id} className={`zine zine--${z.sheet}`}>
+              <div className="zine__sheet">
+                <span className="zine__word">{z.name}</span>
+                {z.pieces.map((src, i) => <img key={i} className={`zine__piece zine__piece--${i}`} src={src} alt="" draggable={false} />)}
+                <span className="zine__issue">Stack Synthesis</span>
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
 
-          <div className="ads">
-            {PILE.filter((w) => open.includes(w.id)).map((w) => {
-              const at = ALL.indexOf(w.id), pillar = PILLARS.find((p) => p.id === w.id);
-              const name = pillar?.name ?? 'picture';
-              return (
-                <Popup key={w.id} className={`ad ad--${w.pic ? 'pic' : w.id}`} style={{ '--n': at, zIndex: open.indexOf(w.id) + 1 }} order={at}
-                  title={pillar ? `${name}.exe` : 'Picture.bmp'} closeRef={w.id === top ? focus : undefined}
-                  closeLabel={`Close ${name}`} onFront={(e) => { if (!e.target.closest('button')) front(w.id); }} onClose={() => close(w.id)}>
-                  {pillar
-                    ? <><h3>{pillar.name}<i className="block" aria-hidden="true" /></h3><p>{pillar.detail}</p></>
-                    : <img src={w.pic} alt="" draggable={false} />}
-                </Popup>
-              );
-            })}
-            {!open.length && (
-              <Popup className="ad ad--done" title="Your blueprint">
-                <h3 ref={focus} tabIndex={-1}>{BLUEPRINT.doneTitle}</h3>
-                <ol>{PILLARS.map((p) => <li key={p.id}><b>{p.name}.</b> {p.short}</li>)}</ol>
-                <div className="actions">
-                  <Link className="btn btn--dark" to="/book?type=consultation">Start your Blueprint</Link>
-                  <button type="button" className="btn btn--line" onClick={() => { moved.current = true; setOpen(ALL); }}>Reopen the pop-ups</button>
-                </div>
-              </Popup>
-            )}
+        <div className="zines__side">
+          <div className="zines__text" aria-live="polite">
+            <h3 key={`${zine.id}-n`}>{zine.name}</h3>
+            <p className="zines__line" key={`${zine.id}-t`}>{zine.short}</p>
+            <p key={`${zine.id}-b`}>{zine.detail}</p>
           </div>
+          <label className="zines__slider">
+            <span>Slide to stack the sheets</span>
+            <input ref={range} type="range" min="0" max={LAST} step="0.01" defaultValue="0" onKeyDown={keys}
+              aria-valuetext={`Sheet ${current + 1} of ${PILLARS.length}: ${zine.name}`}
+              onInput={(e) => seek(Number(e.target.value), 0.35)}
+              onPointerUp={(e) => go(Math.round(Number(e.target.value)))}
+              onTouchEnd={(e) => go(Math.round(Number(e.target.value)))} />
+            <span className="zines__ticks" aria-hidden="true">{PILLARS.map((z, i) => <i key={z.id} className={i <= current ? 'is-on' : ''} />)}</span>
+          </label>
+          <Link className="btn btn--dark zines__cta" to="/book?type=consultation">Start your Blueprint</Link>
         </div>
       </div>
     </section>

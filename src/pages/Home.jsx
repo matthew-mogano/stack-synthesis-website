@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero.jsx';
-import Zines from '../components/Zines.jsx';
+import Services from '../components/Services.jsx';
 import Bottleneck from '../components/Bottleneck.jsx';
 import Lasts from '../components/Lasts.jsx';
 import Blueprint from '../components/Blueprint.jsx';
@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Zines />
+      <Services />
       <Bottleneck />
       <Blueprint />
       <Lasts />
