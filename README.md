@@ -2,7 +2,7 @@
 
 The landing page and booking flow for Stack Synthesis, "The Assembly of Solutions": a solutions architect that finds the limits in a company's software, then designs and delivers the fix. Front-end only, with no backend or environment configuration.
 
-**Status: test build.** The booking form validates and shows a review, but sends and reserves nothing.
+**Booking** requests are emailed through EmailJS from `src/services/bookingEmail.js`. Only public identifiers belong there: never add the private key. Times are requests, confirmed by reply; nothing is reserved automatically.
 
 ## Getting started
 
@@ -81,10 +81,9 @@ Run `npm run build` and upload the contents of `dist/` to any static host.
 
 ## Before launch
 
-- [ ] Connect the booking form to an inbox or calendar (step 3 in `src/pages/Book.jsx`)
+- [ ] In EmailJS: set To and Reply-To on the template, and restrict sending to the live domain
 - [ ] Replace the sample days and times with real availability
 - [ ] Confirm the draft copy: story, architect, pop-ups and limitations
 - [ ] Confirm the carousel lists only technologies you work with
 - [ ] Confirm the rights to every picture cut up in `public/art/zine/`
-- [ ] Set `CONTACT_EMAIL` in `src/data/legal.js`
 - [ ] Build or remove the unlinked routes and unused files

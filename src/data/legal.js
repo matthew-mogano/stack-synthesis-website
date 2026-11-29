@@ -1,6 +1,6 @@
 // Legal pages. A string is a paragraph and an array is a list. "consultation page" becomes a link.
-// Put the public contact address here and it appears in both pages. While it is empty, only the consultation page is offered.
-export const CONTACT_EMAIL = '';
+// Put the public contact address here and it appears in both pages. The booking form also shows it when sending fails.
+export const CONTACT_EMAIL = 'enquiry@stacksynthesis.website';
 
 export const PRIVACY = {
   title: 'Privacy Policy',

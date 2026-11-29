@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { BOOKING, LIMITS, ORG_SIZES, TIMES } from '../data/content.js';
+import { CONTACT_EMAIL } from '../data/legal.js';
+import { sendBookingRequest } from '../services/bookingEmail.js';
 
 // The next ten weekdays, starting tomorrow.
 function nextWeekdays(count = 10) {
@@ -14,7 +16,7 @@ function nextWeekdays(count = 10) {
   return days;
 }
 const shortDay = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-const longDay = (d) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+const longDay = (d) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
 const REQUIRED = {
   name: 'Enter your name so your architect knows who to expect.',
@@ -50,6 +52,10 @@ export default function Book() {
   const [day, setDay] = useState(null);
   const [time, setTime] = useState(null);
   const [slotError, setSlotError] = useState('');
+  const [status, setStatus] = useState('idle');
+  const busy = useRef(false);
+  const trap = useRef(null);
+  const trapped = useRef(false);
   const heading = useRef(null);
   const moved = useRef(false);
 
@@ -84,12 +90,29 @@ export default function Book() {
     setErrors(found);
     const first = Object.keys(found).find((k) => found[k]);
     if (first) document.getElementById(first).focus();
-    else go(2);
+    else { trapped.current = trap.current.value !== ''; go(2); }
   };
   const submitTime = (e) => {
     e.preventDefault();
     if (day === null || !time) setSlotError('Choose a day and a time to continue.');
-    else { setSlotError(''); go(3); }
+    else { setSlotError(''); setStatus('idle'); go(3); }
+  };
+
+  const sendRequest = async () => {
+    // A ref, because two quick clicks can both arrive before the button is redrawn as disabled.
+    if (busy.current) return;
+    busy.current = true;
+    setStatus('sending');
+    try {
+      if (trapped.current) throw new Error('Hidden field was filled in');
+      await sendBookingRequest({ ...form, topic: topicLabel, date: longDay(days[day]), time });
+      go(4);
+    } catch (error) {
+      console.error('Booking request not sent:', error?.status ?? '', error?.text ?? error?.message ?? error);
+      setStatus('failed');
+    } finally {
+      busy.current = false;
+    }
   };
 
   const list = [
@@ -107,7 +130,7 @@ export default function Book() {
           <p className="lead">{copy.lead}</p>
           <ol className="book__steps">
             {list.map(([t, d], i) => (
-              <li key={i} aria-current={Math.min(step, 2) === i + 1 ? 'step' : undefined}><div><b>{t}</b><p>{d}</p></div></li>
+              <li key={i} aria-current={(step === 4 ? 3 : Math.min(step, 2)) === i + 1 ? 'step' : undefined}><div><b>{t}</b><p>{d}</p></div></li>
             ))}
           </ol>
         </div>
@@ -134,6 +157,8 @@ export default function Book() {
                   <Field id="message" label="Anything we should know?" optional><textarea rows="3" {...bind('message')} /></Field>
                 </div>
               </div>
+              {/* Bots fill this in. People never see it. */}
+              <div className="visually-hidden" aria-hidden="true"><input ref={trap} type="text" name="leave_empty" tabIndex={-1} autoComplete="off" /></div>
               <button className="btn btn--dark" type="submit">Continue to pick a time</button>
             </form>
           )}
@@ -167,8 +192,8 @@ export default function Book() {
 
           {step === 3 && (
             <div>
-              <h2 ref={heading} tabIndex={-1}>Your booking, not yet sent</h2>
-              <p>This is a test site with no calendar or inbox behind it, so nothing has been sent or reserved.</p>
+              <h2 ref={heading} tabIndex={-1}>Check your booking</h2>
+              <p>Your request has not been sent yet. If everything is right, send it below.</p>
               <dl className="review">
                 <div><dt>Session</dt><dd>{copy.tab}</dd></div>
                 <div><dt>When</dt><dd>{longDay(days[day])}, {time} CAT</dd></div>
@@ -177,10 +202,23 @@ export default function Book() {
                 <div><dt>Organisation</dt><dd>{form.organisation}</dd></div>
                 <div><dt>Topic</dt><dd>{topicLabel}</dd></div>
               </dl>
+              <p className="review__note">By sending, you agree to us using these details as described in our <Link to="/privacy">Privacy Policy</Link>.</p>
+              <p className="review__error" role="alert">
+                {status === 'failed' && <>We could not send your request. Your details are still here, so please try again, or email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>}
+              </p>
               <div className="actions">
-                <button className="btn btn--line" type="button" onClick={() => go(2)}>Change the time</button>
-                <button className="btn btn--line" type="button" onClick={() => go(1)}>Change details</button>
+                <button className="btn btn--dark" type="button" onClick={sendRequest} disabled={status === 'sending'}>{status === 'sending' ? 'Sending your request' : 'Send booking request'}</button>
+                <button className="btn btn--line" type="button" disabled={status === 'sending'} onClick={() => go(2)}>Change the time</button>
+                <button className="btn btn--line" type="button" disabled={status === 'sending'} onClick={() => go(1)}>Change details</button>
               </div>
+            </div>
+          )}
+
+          {step === 4 && (
+            <div>
+              <h2 ref={heading} tabIndex={-1}>Your request has been sent</h2>
+              <p>Thank you, {form.name.trim()}. You asked for {longDay(days[day])}, {time} CAT. Your architect will reply to {form.email.trim()} to confirm the time.</p>
+              <div className="actions review__done"><Link className="btn btn--dark" to="/">Back to home</Link></div>
             </div>
           )}
         </div>
