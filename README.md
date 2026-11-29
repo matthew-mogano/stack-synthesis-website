@@ -43,11 +43,14 @@ src/
     HoloStack.jsx       3D stack controls (scene in holoScene.js, fallback in StackDiagram.jsx)
     Zines.jsx           What we do: a poster per service, assembled by a slider
     Bottleneck.jsx      Error windows, crash screen, then a console with six events (its lines are in data/log.js)
+    ProcessSketch.jsx   Pencil drawings for the unrouted About page
     Lasts.jsx           Technology carousel
     Blueprint.jsx       Pile of pop-ups, with a new background each time one closes
     reactbits/          LogoLoop, third-party. See its LICENSE.md
-  pages/                Home, About, Book, ComingSoon
+  pages/                Home, Book, ComingSoon (About is kept but not routed)
 ```
+
+`About.jsx` (How We Work) is finished but switched off. To restore it, route `/about` to it in `App.jsx`, link it, and add `&family=Architects+Daughter` to the font link in `index.html`.
 
 `PeopleGrid.jsx` and the history and people data are from the previous placeholder site. They are kept but not shown. `App.css`, `src/assets/`, `public/icons.svg` and `public/favicon.svg` are unused.
 
@@ -60,7 +63,6 @@ All motion respects the reduced-motion setting.
 | `/` | Landing page |
 | `/book?type=consultation`, `/contact` | Consultation booking |
 | `/book?type=demo` | Solution demo booking |
-| `/about` | About us |
 | `/services`, `/partners`, `/careers` | Not built yet, and not linked |
 
 Add `&topic=<id>` to a consultation link to preselect a limitation. IDs are in `LIMITS` in [`content.js`](src/data/content.js).

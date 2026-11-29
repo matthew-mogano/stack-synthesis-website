@@ -1,62 +1,78 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ABOUT, ZINES, SERVICES_TITLE } from '../data/content.js';
+import ProcessSketch from '../components/ProcessSketch.jsx';
+import { PROCESS } from '../data/content.js';
 import '../about.css';
 
+function Sheet({ id }) {
+  return <div className={`sheet-paper sheet-paper--${id}`}><ProcessSketch id={id} /></div>;
+}
+
 export default function About() {
+  const root = useRef(null);
+
+  // Each drawing is pencilled once, as its step arrives. The words never hide.
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const el = root.current;
+    el.classList.add('is-drawing');
+    const watch = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-drawn'); watch.unobserve(e.target); }
+    }), { threshold: 0.3 });
+    el.querySelectorAll('.sheet-paper').forEach((s) => watch.observe(s));
+    return () => { watch.disconnect(); el.classList.remove('is-drawing'); };
+  }, []);
+
   return (
-    <div className="about">
-      <section className="about__head">
-        <img className="about__city" src="/art/zine/city.svg" width="640" height="900" alt="" />
+    <div className="process" ref={root}>
+      <svg width="0" height="0" className="process__defs" aria-hidden="true">
+        <filter id="graphite" x="-2%" y="-5%" width="104%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="wave" />
+          <feDisplacementMap in="SourceGraphic" in2="wave" scale="3" result="rough" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" />
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.9" result="grain" />
+          <feComposite in="rough" in2="grain" operator="in" />
+        </filter>
+      </svg>
+
+      <section className="process__hero">
         <div className="container">
-          <h1>{ABOUT.title}</h1>
-          <p>{ABOUT.lead}</p>
+          <h1>
+            <span>{PROCESS.title[0]}</span>{' '}
+            <span className="strip"><b className="tape">{PROCESS.title[1]}</b></span>
+          </h1>
+          <p className="process__lead">{PROCESS.lead}</p>
+          <nav className="process__index" aria-label="The five steps">
+            {PROCESS.steps.map((s) => (
+              <a key={s.id} href={`#step-${s.id}`}>
+                <Sheet id={s.id} />
+                <span className="tape">{s.numeral}. {s.name}</span>
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      <section className="about__belief">
-        <img className="about__crane" src="/art/zine/crane.webp" width="736" height="1101" alt="" />
-        <img className="about__scaffold" src="/art/zine/scaffold.webp" width="473" height="645" alt="" />
-        <div className="container">
-          <div className="about__text">
-            <h2>{ABOUT.belief.title}</h2>
-            {ABOUT.belief.body.map((p) => <p key={p}>{p}</p>)}
+      {PROCESS.steps.map((s) => (
+        <section key={s.id} className="step" id={`step-${s.id}`}>
+          <div className="container step__grid">
+            <div className="step__text">
+              <h2 className="strip"><span className="tape">Step {s.numeral}: {s.name}</span></h2>
+              <div className="strip step__line"><p className="tape">{s.line}</p></div>
+              <div className="strip step__body"><p className="tape tape--wide">{s.body}</p></div>
+              <div className="strip step__get"><p className="tape tape--blue"><b>You get:</b> {s.get}</p></div>
+            </div>
+            <Sheet id={s.id} />
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
-      <section className="about__name">
-        <div className="container about__pair">
-          <div className="about__text">
-            <h2>{ABOUT.name.title}</h2>
-            {ABOUT.name.body.map((p) => <p key={p}>{p}</p>)}
-          </div>
-          <div className="about__desk" aria-hidden="true">
-            <svg viewBox="0 0 16 16"><path d="M7 0h2v4h1V3h2V2h1v2h-1v1h-1v1h4v2h-4v1h1v1h1v2h-1v-1h-2v-1h-1v5H7v-5H6v1H4v1H3v-2h1V9h1V8H1V6h4V5H4V4H3V2h1v1h2v1h1z" /></svg>
-            <img src="/art/zine/desktop.webp" width="312" height="285" alt="" />
-          </div>
-        </div>
-      </section>
-
-      <section className="about__how">
+      <section className="process__close">
         <div className="container">
-          <h2>{ABOUT.principlesTitle}</h2>
-          <dl>{ABOUT.principles.map(([t, b]) => <div key={t}><dt>{t}</dt><dd>{b}</dd></div>)}</dl>
-        </div>
-      </section>
-
-      <section className="about__services">
-        <div className="container">
-          <h2>{SERVICES_TITLE}</h2>
-          <ul>{ZINES.map((z) => <li key={z.id}><Link to="/#story"><b>{z.name}</b><span>{z.title}</span></Link></li>)}</ul>
-        </div>
-      </section>
-
-      <section className="close amber">
-        <div className="container close__grid">
-          <h2>Meet your Architect</h2>
-          <div className="close__actions">
-            <Link className="btn btn--dark" to="/book?type=consultation">Book a consultation</Link>
-            <Link className="btn btn--line" to="/book?type=demo">See a solution demo</Link>
+          <h2><span>{PROCESS.closing[0]}</span>{' '}<span className="strip"><b className="tape">{PROCESS.closing[1]}</b></span></h2>
+          <div className="actions">
+            <Link className="btn" to="/#blueprint">Start With Your Idea</Link>
+            <Link className="btn btn--paper" to="/book?type=consultation">Book an Architect</Link>
           </div>
         </div>
       </section>

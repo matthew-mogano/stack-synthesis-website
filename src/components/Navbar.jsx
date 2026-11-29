@@ -13,10 +13,7 @@ export default function Navbar() {
         </Link>
         {booking
           ? <Link className="nav__link" to="/">Back to home</Link>
-          : <nav className="nav__links" aria-label="Main">
-              <Link className="nav__link" to="/about">About us</Link>
-              <Link className="nav__link" to="/book?type=consultation">Book</Link>
-            </nav>}
+          : <Link className="nav__link" to="/book?type=consultation">Book</Link>}
       </div>
     </header>
   );

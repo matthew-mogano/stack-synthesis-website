@@ -7,7 +7,6 @@ export default function Footer() {
       <div className="container footer__row">
         <p className="footer__line">{COMPANY.name}. {COMPANY.motto}.</p>
         <nav className="footer__links" aria-label="Footer">
-          <Link to="/about">About us</Link>
           <Link to="/#story">What we do</Link>
           <Link to="/#blueprint">Blueprint</Link>
           <Link to="/book?type=consultation">Consultation</Link>

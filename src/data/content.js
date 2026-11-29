@@ -57,19 +57,18 @@ export const BLUEPRINT = {
   doneTitle: 'That is the whole blueprint.',
 };
 
-// Draft About page copy, built only from what the rest of the site already says.
-export const ABOUT = {
-  title: 'About us',
-  lead: 'Stack Synthesis is a solutions architect for companies. We examine the software you run, explain what holds it back, and deliver what fixes it.',
-  belief: { title: 'No one builds a tower by stacking whatever was nearby.', body: ['Yet that is how most companies end up with their software: one tool for sales, another for accounts, a spreadsheet to hold them together. Each choice made sense on the day. Nobody was asked to draw the whole.', 'We do the drawing first. Then we build from it, and we stay accountable until it works.'] },
-  name: { title: 'Why the name.', body: ['A stack is everything your company runs on. Synthesis is what makes it one thing instead of many.', 'That is the work: the assembly of solutions.'] },
-  principlesTitle: 'How an architect works',
-  principles: [
-    ['Understand first', 'We follow the work as it really happens before we suggest changing any of it.'],
-    ['Keep what works', 'A tool worth keeping gets connected. Replacing it has to earn its place.'],
-    ['Plan for growth', 'We design for the business you are becoming, as well as the one you are today.'],
-    ['Advise honestly', 'Our advice follows your goals, never a sales target.'],
+// The About page.
+export const PROCESS = {
+  title: ['How We Work:', 'From Idea to System'],
+  lead: 'Great software doesn’t start with code. It starts with understanding. Our five-step process takes your idea from a thought in someone’s head to a system that runs your business.',
+  steps: [
+    { id: 'idea', numeral: 'I', name: 'The Idea', line: 'It starts in someone’s head.', body: 'Every system that has ever been built started as a frustration, a question or a “what if?” Maybe it’s a process that could be faster, a service your customers keep asking for, or a problem your team has quietly worked around for years. We start by listening, so we understand the idea in your words before we put it in ours.', get: 'A clear problem statement, so everyone knows exactly what we’re solving and why.' },
+    { id: 'inquiry', numeral: 'II', name: 'The Inquiry', line: 'Knowing what to build.', body: 'Here we gather requirements. We talk to the people who’ll use the system, map your current processes, review the tools you already have, and find the real needs behind the requests. This is where most projects succeed or fail, so we don’t rush it.', get: 'A requirements document covering what the system must do, who it serves, and what success looks like.' },
+    { id: 'blueprint', numeral: 'III', name: 'The Blueprint', line: 'Sketched before it’s built.', body: 'Your Architect designs the solution: how the pieces fit together, which tools to keep, connect, replace or build, and how it will grow with you. You see the full picture (structure, costs and timeline) before any money goes into development.', get: 'A solution blueprint, with architecture diagrams, a technology recommendation and a delivery roadmap.' },
+    { id: 'build', numeral: 'IV', name: 'The Build', line: 'Measured twice. Built once.', body: 'The blueprint becomes reality. We build, integrate and test in stages, checking in with you along the way so there are no surprises at the end. Everything is designed around keeping your business running while the new system takes shape.', get: 'A working system, built to plan, tested and ready for your team.' },
+    { id: 'unveiling', numeral: 'V', name: 'The Unveiling', line: 'Launched, refined, and ready to grow.', body: 'We launch the system, train your team, and stay close while it settles in. As your business grows, we help it evolve, so you never end up back at Chapter VI of the bottleneck timeline.', get: 'A smooth launch, a trained team and an Architect on hand for whatever comes next.' },
   ],
+  closing: ['Every masterpiece started as a sketch.', 'What’s yours?'],
 };
 
 // Fill these in to replace the placeholders. Put the photo in public/ and give its path, such as '/founder.jpg'.

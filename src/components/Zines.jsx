@@ -62,7 +62,7 @@ export default function Zines() {
 
   return (
     <section className="zines" id="story" ref={root}>
-      <div className="zines__title"><h2 className="container">{SERVICES_TITLE}</h2></div>
+      <div className="zines__title"><h2 className="container"><span>{SERVICES_TITLE}</span></h2></div>
       <div className="container zines__grid">
         <div className="pile" aria-hidden="true"
           onPointerDown={(e) => { swipe.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
