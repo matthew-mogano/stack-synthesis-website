@@ -3,6 +3,8 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
+import About from './pages/About.jsx';
+import Contact from './pages/Contact.jsx';
 import Book from './pages/Book.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
 import Legal from './pages/Legal.jsx';
@@ -25,7 +27,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/book" element={<Book />} />
-          <Route path="/contact" element={<Book />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Legal doc={PRIVACY} />} />
           <Route path="/terms" element={<Legal doc={TERMS} />} />
           <Route path="/services" element={<ComingSoon title="Services" />} />

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import Field from '../components/Field.jsx';
 import { BOOKING, LIMITS, ORG_SIZES, TIMES } from '../data/content.js';
 import { CONTACT_EMAIL } from '../data/legal.js';
 import { sendBookingRequest } from '../services/bookingEmail.js';
@@ -28,16 +29,6 @@ const check = (key, value) => {
   const ok = key === 'email' ? /^\S+@\S+\.\S+$/.test(v) : v !== '';
   return ok || !REQUIRED[key] ? '' : REQUIRED[key];
 };
-
-function Field({ id, label, optional, error, children }) {
-  return (
-    <div className="field">
-      <label htmlFor={id}>{label}{optional && <span> (optional)</span>}</label>
-      {children}
-      {error !== undefined && <p className="field__help" id={`${id}-help`} aria-live="polite">{error}</p>}
-    </div>
-  );
-}
 
 export default function Book() {
   const [params] = useSearchParams();

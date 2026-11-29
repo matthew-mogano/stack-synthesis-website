@@ -3,7 +3,7 @@ import { COMPANY } from '../data/content.js';
 
 export default function Navbar() {
   const { pathname } = useLocation();
-  const booking = pathname === '/book' || pathname === '/contact';
+  const booking = pathname === '/book';
   return (
     <header className="nav">
       <div className="container nav__bar">
@@ -13,7 +13,11 @@ export default function Navbar() {
         </Link>
         {booking
           ? <Link className="nav__link" to="/">Back to home</Link>
-          : <Link className="nav__link" to="/book?type=consultation">Book</Link>}
+          : <nav className="nav__links" aria-label="Main">
+              <Link className="nav__link" to="/about" aria-current={pathname === '/about' ? 'page' : undefined}>About us</Link>
+              <Link className="nav__link" to="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>Contact us</Link>
+              <Link className="nav__link" to="/book?type=consultation">Book</Link>
+            </nav>}
       </div>
     </header>
   );

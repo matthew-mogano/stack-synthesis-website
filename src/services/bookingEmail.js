@@ -2,9 +2,9 @@ import { send } from '@emailjs/browser';
 
 // These three are public by design: EmailJS expects them in the browser.
 // The private key must never be added here. Anything in src/ can be read by every visitor.
-const SERVICE_ID = 'service_czg337o';
+export const SERVICE_ID = 'service_czg337o';
 const TEMPLATE_ID = 'template_jczk6pa';
-const PUBLIC_KEY = '3qFCDDlRxEcSix2tx';
+export const PUBLIC_KEY = '9d8gXeiwgT1LwmW5M';
 
 // The keys match the placeholders in the EmailJS template. Rejects if the email was not accepted.
 export function sendBookingRequest({ name, email, organisation, phone, role, size, topic, message, date, time }) {

@@ -28,6 +28,8 @@
 .brand { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; font: 700 var(--text-lg)/1 var(--font-display); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
 .brand img { width: 38px; height: auto; flex-shrink: 0; }
 .nav__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; white-space: nowrap; text-decoration-color: var(--color-accent); }
+.nav__links { display: flex; gap: var(--space-lg); }
+.nav__link[aria-current] { color: var(--color-accent); }
 .nav__link:hover { color: var(--color-accent); }
 
 .stack { width: 100%; height: auto; overflow: visible; }
@@ -104,6 +106,13 @@
 .review { margin: var(--space-lg) 0 var(--space-xl); }
 .review div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); }
 .review dt { color: var(--color-muted); }
+.contact__ways { margin: var(--space-xl) 0 0; }
+.contact__ways div { padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
+.contact__ways dt { color: var(--color-ink-2); }
+.contact__ways dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.contact__ways a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--color-accent); }
+.contact__ways a:hover { color: var(--color-accent); }
+.book__panel .contact__head { margin-top: 0; }
 .review__note { margin-bottom: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
 .review__error { min-height: 1lh; margin-bottom: var(--space-sm); color: var(--color-error); }
 .review__done { margin-top: var(--space-xl); }
@@ -115,6 +124,8 @@
   .stack { max-width: 560px; }
 }
 @media (max-width: 40rem) {
+  .nav__bar { flex-wrap: wrap; row-gap: 0; padding-block: var(--space-xs); }
+  .nav__links { width: 100%; justify-content: space-between; gap: var(--space-md); }
   .fields, .footer__row { grid-template-columns: minmax(0, 1fr); }
   .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slots--time { grid-template-columns: repeat(3, minmax(0, 1fr)); }

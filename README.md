@@ -44,14 +44,14 @@ src/
     HoloStack.jsx       3D stack controls (scene in holoScene.js, fallback in StackDiagram.jsx)
     Services.jsx        What we do: five stacked pop-ups, new background each time one closes
     Bottleneck.jsx      Error windows, crash screen, then a console with six events (its lines are in data/log.js)
-    ProcessSketch.jsx   Pencil drawings for the unrouted About page
+    ProcessSketch.jsx   Pencil drawings for the unrouted Process page
     Lasts.jsx           Technology carousel
     Blueprint.jsx       Redesign, Rebuild, Reclaim: poster pile assembled by a slider
     reactbits/          LogoLoop, third-party. See its LICENSE.md
-  pages/                Home, Book, ComingSoon (About is kept but not routed)
+  pages/                Home, About, Contact, Book, Legal, ComingSoon (Process is kept but not routed)
 ```
 
-`About.jsx` (How We Work) is finished but switched off. To restore it, route `/about` to it in `App.jsx`, link it, and add `&family=Architects+Daughter` to the font link in `index.html`.
+`Process.jsx` (How We Work) is finished but switched off. To restore it, give it a route in `App.jsx`, link it, and add `&family=Architects+Daughter` to the font link in `index.html`.
 
 `PeopleGrid.jsx` and the history and people data are from the previous placeholder site. They are kept but not shown. `App.css`, `src/assets/`, `public/icons.svg` and `public/favicon.svg` are unused.
 
@@ -62,7 +62,9 @@ All motion respects the reduced-motion setting.
 | Path | Shows |
 | --- | --- |
 | `/` | Landing page |
-| `/book?type=consultation`, `/contact` | Consultation booking |
+| `/about` | The man behind the blueprint: `FOUNDER` in `content.js` |
+| `/contact` | Basic inquiry form, sent by `src/services/contactEmail.js` |
+| `/book?type=consultation` | Consultation booking |
 | `/privacy`, `/terms` | Privacy Policy and Terms of Service, from `src/data/legal.js` |
 | `/services`, `/partners`, `/careers` | Not built yet, and not linked |
 
@@ -81,7 +83,7 @@ Run `npm run build` and upload the contents of `dist/` to any static host.
 
 ## Before launch
 
-- [ ] In EmailJS: set To and Reply-To on the template, and restrict sending to the live domain
+- [ ] In EmailJS: set To and Reply-To on both templates, and restrict sending to the live domain
 - [ ] Replace the sample days and times with real availability
 - [ ] Confirm the draft copy: story, architect, pop-ups and limitations
 - [ ] Confirm the carousel lists only technologies you work with

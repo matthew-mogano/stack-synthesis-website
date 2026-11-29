@@ -9,6 +9,8 @@ export default function Footer() {
         <nav className="footer__links" aria-label="Footer">
           <Link to="/#story">What we do</Link>
           <Link to="/#blueprint">Blueprint</Link>
+          <Link to="/about">About us</Link>
+          <Link to="/contact">Contact us</Link>
           <Link to="/book?type=consultation">Consultation</Link>
           <Link to="/privacy">Privacy Policy</Link>
           <Link to="/terms">Terms of Service</Link>

@@ -70,6 +70,7 @@ export const PROCESS = {
 
 // The photo is in public/.
 export const FOUNDER = {
+  headline: 'The man behind the blueprint',
   name: 'Matthew Mogano',
   photo: '/art/matthew-mogano.webp',
   bio: ['Matthew Mogano is a Systems Engineer and Solutions Architect who designs software that grows with the business, from ambitious SMEs to mid-market firms and established corporates. He brings an engineer’s precision and an artist’s creativity to every system he builds.'],
@@ -82,6 +83,11 @@ export const LIMITS = [
   { id: 'outgrown', label: 'Software you’ve outgrown', find: 'A tool chosen for a smaller company, now held together by workarounds.', fix: 'A replacement shaped around how you work, moved across in stages.' },
   { id: 'reporting', label: 'Reports you can’t trust', find: 'Figures that change depending on who pulled them, and when.', fix: 'Agreed definitions and a live view that everyone reads from.' },
 ];
+
+export const CONTACT = {
+  title: 'Contact us.',
+  lead: 'Have a question? Send it here and we will reply by email.',
+};
 
 export const BOOKING = {
   tab: 'Consultation',

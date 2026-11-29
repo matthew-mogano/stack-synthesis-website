@@ -211,22 +211,9 @@ body:has(.hero) .nav { background: var(--color-night); color: var(--color-light)
 .ad ol { margin: var(--space-md) 0 var(--space-lg); padding-left: 1.4em; }
 .ad li + li { margin-top: var(--space-xs); }
 
-/* Founder */
-.founder { padding-block: var(--section-gap); }
-.founder__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
-.founder__frame { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; max-width: 460px; }
-.founder__frame::before { content: ""; position: absolute; inset: 0; background: var(--color-parchment); clip-path: polygon(2% 3%, 34% 0, 70% 2%, 98% 1%, 100% 36%, 98% 72%, 100% 97%, 62% 100%, 30% 98%, 1% 100%, 3% 64%, 0 30%); }
-.founder__frame > span { position: relative; color: var(--color-slate-deep); }
-.founder__frame > img:first-child { position: relative; width: 92%; height: 94%; object-fit: cover; }
-.founder__frame .founder__cut { position: absolute; width: 46%; right: -14%; bottom: -5%; rotate: 8deg; filter: drop-shadow(0 8px 6px var(--color-shadow)); }
-.founder h2 { max-width: 14ch; font-size: var(--text-display-s); }
-.founder__name { margin-block: var(--space-xl) var(--space-sm); font: 500 var(--text-title)/1.2 var(--font-formal); color: var(--color-accent); }
-.founder__bio { max-width: 52ch; font-size: var(--text-lead); line-height: 1.5; }
-.founder__empty { color: var(--color-muted); }
-
 @media (max-width: 60rem) {
   .hero { min-height: 0; padding-block: var(--space-xl) var(--space-3xl); }
-  .hero__grid, .zines__grid, .chapters__grid, .founder__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__grid, .zines__grid, .chapters__grid { grid-template-columns: minmax(0, 1fr); }
   .holo__canvas { height: 400px; }
   .nodefield { -webkit-mask-image: linear-gradient(transparent 46%, black 60%); mask-image: linear-gradient(transparent 46%, black 60%); }
   .zines__grid { gap: var(--space-2xl); }
@@ -241,7 +228,6 @@ body:has(.hero) .nav { background: var(--color-night); color: var(--color-light)
   .ad { left: calc(var(--n) * 2%); top: calc(var(--n) * 46px); width: 92%; }
   .ad--done, .ad--done:nth-child(n) { left: 0; top: 0; width: 100%; }
   .services__scene img { min-width: 120px; }
-  .founder__frame { width: 80%; }
 }
 @media (max-width: 40rem) {
   .ad .popup__body { padding: var(--space-lg) var(--space-md); }

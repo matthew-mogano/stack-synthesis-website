@@ -4,7 +4,6 @@ import Services from '../components/Services.jsx';
 import Bottleneck from '../components/Bottleneck.jsx';
 import Lasts from '../components/Lasts.jsx';
 import Blueprint from '../components/Blueprint.jsx';
-import { FOUNDER } from '../data/content.js';
 import '../home.css';
 
 export default function Home() {
@@ -24,20 +23,6 @@ export default function Home() {
           </div>
           <div className="close__actions">
             <Link className="btn btn--dark" to="/book?type=consultation">Book a consultation</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="founder" id="founder">
-        <div className="container founder__grid">
-          <div className="founder__frame">
-            {FOUNDER.photo ? <img src={FOUNDER.photo} alt={`Portrait of ${FOUNDER.name}`} width="538" height="748" loading="lazy" /> : <span>Portrait to come</span>}
-            <img className="founder__cut" src="/art/cut-pump.webp" width="674" height="523" alt="" loading="lazy" />
-          </div>
-          <div className="founder__text">
-            <h2>Our Founder and Lead Architect</h2>
-            <p className="founder__name">{FOUNDER.name || 'Name to come'}</p>
-            {FOUNDER.bio.length ? FOUNDER.bio.map((p) => <p className="founder__bio" key={p}>{p}</p>) : <p className="founder__empty">Biography to come</p>}
           </div>
         </div>
       </section>
