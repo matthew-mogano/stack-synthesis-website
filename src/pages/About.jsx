@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
+import DraftField from '../components/DraftField.jsx';
 import { FOUNDER } from '../data/content.js';
 import '../about.css';
 
 export default function About() {
   return (
     <section className="about">
+      <DraftField />
       <div className="container about__grid">
         <div className="about__print">
           <img className="about__plan" src="/art/blueprint.webp" width="960" height="960" alt="" />

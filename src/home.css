@@ -211,6 +211,28 @@ body:has(.hero) .nav { background: var(--color-night); color: var(--color-light)
 .ad ol { margin: var(--space-md) 0 var(--space-lg); padding-left: 1.4em; }
 .ad li + li { margin-top: var(--space-xs); }
 
+/* Meet your Architect: tools laid round the edges of the bench, clear of the words and the button. */
+.meet { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: 720px; }
+.meet::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(oklch(72% 0.17 62) 22%, transparent 26%) 0 0 / 12px 12px; -webkit-mask-image: linear-gradient(to top, black, transparent 62%); mask-image: linear-gradient(to top, black, transparent 62%); opacity: 0.8; }
+.meet__tools { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.meet__tools img { position: absolute; height: auto; filter: drop-shadow(2px 5px 3px oklch(30% 0.06 70 / 0.35)); }
+.meet__pipe { width: clamp(300px, 30vw, 440px); left: -3%; bottom: 7%; rotate: -7deg; }
+.meet__wrench { width: 118px; left: 12%; top: -100px; rotate: 72deg; }
+.meet__driver { width: 250px; left: 33%; bottom: 8%; rotate: 11deg; }
+.meet__tape { width: 112px; left: 41%; top: -46px; rotate: -68deg; }
+.meet__keys { width: 128px; right: 35%; bottom: -8%; rotate: 13deg; }
+.meet__pliers { width: 122px; right: 6%; bottom: -100px; rotate: 24deg; }
+.meet__hammer { width: 176px; right: 13%; top: -66px; rotate: 76deg; }
+@media (max-width: 60rem) {
+  .meet { min-height: 0; padding-block: 250px 290px; }
+  .meet__pipe { width: 320px; left: -8%; bottom: 24px; }
+  .meet__wrench { width: 72px; left: 8%; top: -40px; rotate: 18deg; }
+  .meet__driver { width: 180px; left: 30%; bottom: 170px; }
+  .meet__tape { display: none; }
+  .meet__keys { width: 92px; right: 4%; bottom: 60px; }
+  .meet__pliers { width: 84px; right: 38%; bottom: -120px; }
+  .meet__hammer { width: 112px; right: 14%; top: 0; rotate: 62deg; }
+}
 @media (max-width: 60rem) {
   .hero { min-height: 0; padding-block: var(--space-xl) var(--space-3xl); }
   .hero__grid, .zines__grid, .chapters__grid { grid-template-columns: minmax(0, 1fr); }

@@ -45,6 +45,7 @@ src/
     Services.jsx        What we do: five stacked pop-ups, new background each time one closes
     Bottleneck.jsx      Error windows, crash screen, then a console with six events (its lines are in data/log.js)
     ProcessSketch.jsx   Pencil drawings for the unrouted Process page
+    DraftField.jsx      Generative drafting grid on the About page (idea in docs/plumb-and-drift.md)
     Lasts.jsx           Technology carousel
     Blueprint.jsx       Redesign, Rebuild, Reclaim: poster pile assembled by a slider
     reactbits/          LogoLoop, third-party. See its LICENSE.md
@@ -87,5 +88,5 @@ Run `npm run build` and upload the contents of `dist/` to any static host.
 - [ ] Replace the sample days and times with real availability
 - [ ] Confirm the draft copy: story, architect, pop-ups and limitations
 - [ ] Confirm the carousel lists only technologies you work with
-- [ ] Confirm the rights to every picture cut up in `public/art/zine/`
+- [ ] Confirm the rights to every picture cut up in `public/art/zine/` and `public/art/tools/`
 - [ ] Build or remove the unlinked routes and unused files
