@@ -73,7 +73,7 @@ Add `&topic=<id>` to a consultation link to preselect a limitation. IDs are in `
 
 ## Editing content
 
-Copy is in `src/data/content.js`; a few headings are in `src/pages/Home.jsx`. The founder section is `FOUNDER` there. Colours and fonts are in `src/tokens.css`; font links are in `index.html`.
+Page titles and search descriptions are in `src/data/seo.js`; the sitemap is `public/sitemap.xml`. Copy is in `src/data/content.js`; a few headings are in `src/pages/Home.jsx`. The founder section is `FOUNDER` there. Colours and fonts are in `src/tokens.css`; font links are in `index.html`.
 
 ## Deployment
 

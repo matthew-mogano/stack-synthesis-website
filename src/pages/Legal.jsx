@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL } from '../data/legal.js';
 
@@ -9,12 +8,6 @@ const linked = (text) => text.split(/(consultation page|\S+@\S+\.\w+)/).map((par
 });
 
 export default function Legal({ doc }) {
-  useEffect(() => {
-    const before = document.title;
-    document.title = `${doc.title} | Stack Synthesis`;
-    return () => { document.title = before; };
-  }, [doc]);
-
   return (
     <section className="legal sheet">
       <div className="container">
